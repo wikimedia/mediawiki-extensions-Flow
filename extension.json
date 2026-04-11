@@ -112,6 +112,19 @@
 		"suppress/flow-suppress-topic": "Flow\\Log\\ActionFormatter",
 		"lock/flow-lock-topic": "Flow\\Log\\ActionFormatter"
 	},
+	"LogParamsAllowedClasses": {
+		"delete/flow-restore-post": [ "Flow\\Model\\UUID" ],
+		"suppress/flow-restore-post": [ "Flow\\Model\\UUID" ],
+		"delete/flow-restore-topic": [ "Flow\\Model\\UUID" ],
+		"suppress/flow-restore-topic": [ "Flow\\Model\\UUID" ],
+		"lock/flow-restore-topic": [ "Flow\\Model\\UUID" ],
+		"import/lqt-to-flow-topic": [ "Flow\\Model\\UUID" ],
+		"delete/flow-delete-post": [ "Flow\\Model\\UUID" ],
+		"delete/flow-delete-topic": [ "Flow\\Model\\UUID" ],
+		"suppress/flow-suppress-post": [ "Flow\\Model\\UUID" ],
+		"suppress/flow-suppress-topic": [ "Flow\\Model\\UUID" ],
+		"lock/flow-lock-topic": [ "Flow\\Model\\UUID" ]
+	},
 	"SpecialPages": {
 		"StructuredDiscussions": "Flow\\Specials\\SpecialStructuredDiscussions",
 		"EnableStructuredDiscussions": "Flow\\Specials\\SpecialEnableStructuredDiscussions"
