@@ -167,7 +167,7 @@ class TalkpageImportOperationTest extends \MediaWikiIntegrationTestCase {
 		$this->assertSame( 3, $storedPosts );
 
 		// This total expected number of insertions should match the sum of the left assertEquals parameters above.
-		$this->assertCount( 8, array_unique( array_map( 'spl_object_hash', $stored ) ) );
+		$this->assertCount( 8, array_unique( array_map( 'spl_object_id', $stored ) ) );
 
 		// Other special cases we need to check
 		$this->assertTrue(
