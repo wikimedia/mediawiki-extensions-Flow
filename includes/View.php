@@ -117,7 +117,6 @@ class View extends ContextSource {
 			$out->addModuleStyles( $this->actions->getValue( $action, 'moduleStyles' ) );
 		} else {
 			$out->addModuleStyles( [
-				'mediawiki.ui.icon',
 				'mediawiki.special.changeslist',
 				'mediawiki.interface.helpers.styles',
 				'mediawiki.editfont.styles',

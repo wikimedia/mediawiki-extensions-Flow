@@ -367,6 +367,7 @@
 				"styles/history/history-line.less",
 				"styles/mediawiki.ui/anchors.less",
 				"styles/mediawiki.ui/button.less",
+				"styles/mediawiki.ui/icons.less",
 				"styles/mediawiki.ui/input.less",
 				"styles/board/header.less",
 				"styles/board/menu.less",
