@@ -34,7 +34,7 @@
 @margin-icon-md-labelled: 6px;
 
 /**
-* Mixin for a pseudo-element with a background image.
+* Mixin for a pseudo-element with a mask image.
 */
 .mixin-background-square( @size ) {
 	// Sizing properties
@@ -47,11 +47,33 @@
 	min-width: @size;
 	min-height: @size;
 
-	// Background properties.
-	background-repeat: no-repeat;
-	// Using static value instead of `background-size: contain` because of T233521#5545513.
-	background-size: @size @size;
-	background-position: center;
+	// Mask properties, with background fallback.
+	.cdx-mixin-css-icon-background( @size );
+}
+
+/**
+* Set a Codex icon as mask of the `::before` glyph.
+*
+* `.mw-ui-icon-before` puts the label text in the same element, so the
+* glyph must stay on `::before`. The RTL selectors of
+* `.cdx-mixin-css-icon()` are not valid on a pseudo-element, so this
+* mixin flips the glyph itself.
+*/
+.mixin-flow-icon-glyph( @icon, @fill-color: @color-emphasized ) {
+	@default-icon: extract( @icon, 1 );
+	@should-flip: extract( @icon, 2 );
+
+	&::before {
+		// Remove the image of the legacy OOUI `.mw-ui-icon-{name}:before` selector.
+		background-image: none;
+		.cdx-mixin-css-icon-try-mask-image( @default-icon, @fill-color, false );
+	}
+
+	& when ( @should-flip = 'true' ) {
+		html[ dir='rtl' ] &::before {
+			transform: scaleX( -1 );
+		}
+	}
 }
 
 /**
@@ -158,5 +180,80 @@
 
 	span {
 		vertical-align: middle;
+	}
+}
+
+// == Glyphs ==
+// The `.mw-ui-icon` class gives more specificity than the legacy OOUI selectors.
+// stylelint-disable-next-line no-duplicate-selectors
+.mw-ui-icon {
+	// OOUI renamed `advanced` to `settings`.
+	&.mw-ui-icon-advanced {
+		.mixin-flow-icon-glyph( @cdx-icon-settings );
+	}
+
+	&.mw-ui-icon-article-invert {
+		.mixin-flow-icon-glyph( @cdx-icon-article, @color-inverted-fixed );
+	}
+
+	&.mw-ui-icon-block {
+		.mixin-flow-icon-glyph( @cdx-icon-block );
+	}
+
+	&.mw-ui-icon-check {
+		.mixin-flow-icon-glyph( @cdx-icon-check );
+	}
+
+	&.mw-ui-icon-clock {
+		.mixin-flow-icon-glyph( @cdx-icon-clock );
+	}
+
+	&.mw-ui-icon-close {
+		.mixin-flow-icon-glyph( @cdx-icon-close );
+	}
+
+	&.mw-ui-icon-edit {
+		.mixin-flow-icon-glyph( @cdx-icon-edit );
+	}
+
+	&.mw-ui-icon-ellipsis {
+		.mixin-flow-icon-glyph( @cdx-icon-ellipsis );
+	}
+
+	&.mw-ui-icon-flag {
+		.mixin-flow-icon-glyph( @cdx-icon-flag );
+	}
+
+	&.mw-ui-icon-link {
+		.mixin-flow-icon-glyph( @cdx-icon-link );
+	}
+
+	&.mw-ui-icon-listBullet {
+		.mixin-flow-icon-glyph( @cdx-icon-list-bullet );
+	}
+
+	&.mw-ui-icon-ongoingConversation {
+		.mixin-flow-icon-glyph( @cdx-icon-ongoing-conversation );
+	}
+
+	&.mw-ui-icon-speechBubbles {
+		.mixin-flow-icon-glyph( @cdx-icon-speech-bubbles );
+	}
+
+	&.mw-ui-icon-star {
+		.mixin-flow-icon-glyph( @cdx-icon-star );
+	}
+
+	&.mw-ui-icon-trash {
+		.mixin-flow-icon-glyph( @cdx-icon-trash );
+	}
+
+	&.mw-ui-icon-unStar {
+		.mixin-flow-icon-glyph( @cdx-icon-un-star );
+	}
+
+	// Must come after `.mw-ui-icon-unStar`, which is set on the same element.
+	&.mw-ui-icon-unStar-progressive {
+		.mixin-flow-icon-glyph( @cdx-icon-un-star, @color-progressive );
 	}
 }
