@@ -5,6 +5,7 @@ namespace Flow\Tests;
 use Flow\Collection\PostCollection;
 use Flow\Container;
 use Flow\Data\ManagerGroup;
+use Flow\Data\ObjectLocator;
 use Flow\Exception\FlowException;
 use Flow\Hooks;
 use Flow\Model\AbstractRevision;
@@ -192,7 +193,6 @@ class PostRevisionTestCase extends FlowTestCase {
 		if ( $revision->isTopicTitle() ) {
 			$root = $revision;
 		} else {
-			/** @var PostCollection $parentCollection */
 			$parentCollection = PostCollection::newFromId( $revision->getReplyToId() );
 			$root = $parentCollection->getRoot()->getLastRevision();
 		}
@@ -266,6 +266,7 @@ class PostRevisionTestCase extends FlowTestCase {
 			$container->extend(
 				$objectManagerName,
 				static function ( $objectManager ) {
+					/** @var ObjectLocator $access */
 					$access = TestingAccessWrapper::newFromObject( $objectManager );
 
 					// Prevent "Indirect modification of overloaded property

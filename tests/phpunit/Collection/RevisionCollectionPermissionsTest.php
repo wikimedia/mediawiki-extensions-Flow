@@ -69,10 +69,6 @@ class RevisionCollectionPermissionsTest extends PostRevisionTestCase {
 
 		$this->clearExtraLifecycleHandlers();
 
-		// We don't want local config getting in the way of testing whether or
-		// not our permissions implementation works well.
-		$this->resetPermissions();
-
 		// When external store is used, data is written to "blobs" table, which
 		// by default doesn't exist - let's just not use externalstorage in test
 		$this->overrideConfigValue( 'FlowExternalStore', false );

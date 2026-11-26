@@ -7,6 +7,7 @@ use Flow\FlowActions;
 use Flow\Model\AbstractRevision;
 use Flow\Model\PostRevision;
 use Flow\RevisionActionPermissions;
+use MediaWiki\MainConfigNames;
 use MediaWiki\User\User;
 
 /**
@@ -91,9 +92,25 @@ class PermissionsTest extends PostRevisionTestCase {
 	protected function setUp(): void {
 		parent::setUp();
 
-		// We don't want local config getting in the way of testing whether or
+		// T277470: We don't want local config getting in the way of testing whether or
 		// not our permissions implementation works well.
-		$this->resetPermissions();
+		$this->overrideConfigValue( MainConfigNames::GroupPermissions, [
+			'*' => [
+				'edit' => true,
+				'flow-hide' => true,
+				'flow-edit-title' => true,
+			],
+			'user' => [
+				'flow-lock' => true,
+			],
+			'sysop' => [
+				'flow-delete' => true,
+				'flow-edit-post' => true,
+			],
+			'suppress' => [
+				'flow-suppress' => true
+			],
+		] );
 
 		// load actions object
 		$this->actions = Container::get( 'flow_actions' );
