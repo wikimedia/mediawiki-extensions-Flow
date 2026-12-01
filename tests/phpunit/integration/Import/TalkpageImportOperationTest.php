@@ -92,7 +92,7 @@ class TalkpageImportOperationTest extends \MediaWikiIntegrationTestCase {
 										// revisions
 										new MockImportRevision( [
 											'createdTimestmap' => $now - 500,
-											'user' => $this->getTestUser()->getUser()
+											'author' => $this->getTestUser()->getUser()->getName()
 										] ),
 									],
 									[
