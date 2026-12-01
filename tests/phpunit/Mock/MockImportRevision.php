@@ -3,7 +3,6 @@
 namespace Flow\Tests\Mock;
 
 use Flow\Import\IObjectRevision;
-use MediaWiki\User\User;
 
 class MockImportRevision implements IObjectRevision {
 	/**
@@ -15,7 +14,7 @@ class MockImportRevision implements IObjectRevision {
 		$this->attribs = $attribs + [
 			'text' => 'dvorak',
 			'timestamp' => time(),
-			'author' => User::newFromName( '127.0.0.1', false ),
+			'author' => '127.0.0.1',
 		];
 	}
 
