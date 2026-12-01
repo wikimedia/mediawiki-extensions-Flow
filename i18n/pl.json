@@ -164,7 +164,7 @@
 	"flow-topic-action-restore-topic": "Przywróć wątek",
 	"flow-topic-action-undo-moderation": "Cofnij",
 	"flow-topic-notification-subscribe-title": "Ten wątek został dodany do {{GENDER:$1|twojej}} listy obserwowanych.",
-	"flow-topic-notification-subscribe-description": "Będziesz {{GENDER:$1|otrzymywał|otrzymywała}} powiadomienia, kiedy inni odpowiedzą w tym wątku.",
+	"flow-topic-notification-subscribe-description": "Będziesz {{GENDER:$1|otrzymywał|otrzymywała|otrzymywać}} powiadomienia, kiedy inni odpowiedzą w tym wątku.",
 	"flow-board-notification-subscribe-title": "{{GENDER:$1|Obserwujesz}} tę stronę!",
 	"flow-board-notification-subscribe-description": "{{GENDER:$1|Otrzymasz}} powiadomienie, kiedy pojawi się nowy wątek na tej stronie.",
 	"flow-topic-action-watchlist-add": "Obserwuj ten wątek",
