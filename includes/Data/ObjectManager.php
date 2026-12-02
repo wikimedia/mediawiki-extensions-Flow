@@ -63,7 +63,7 @@ use SplObjectStorage;
  */
 class ObjectManager extends ObjectLocator {
 	/**
-	 * @var SplObjectStorage Maps from a php object to the database
+	 * @var SplObjectStorage<object,array> Maps from a php object to the database
 	 *  row that was used to create it. One use of this is to toggle between
 	 *  self::insert and self::update when self::put is called.
 	 */
@@ -87,9 +87,7 @@ class ObjectManager extends ObjectLocator {
 	) {
 		parent::__construct( $mapper, $storage, $dbFactory, $indexes, $lifecycleHandlers );
 
-		// This needs to be SplObjectStorage rather than using spl_object_hash for keys
-		// in a normal array because if the object gets GC'd spl_object_hash can reuse
-		// the value.  Stuffing the object as well into SplObjectStorage prevents GC.
+		// This needs to be SplObjectStorage to keep the object alive and prevents GC.
 		$this->loaded = new SplObjectStorage;
 	}
 
