@@ -2,6 +2,7 @@
 	"@metadata": {
 		"authors": [
 			"Ananth subray",
+			"Srf123",
 			"VASANTH S.N.",
 			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ"
 		]
@@ -39,5 +40,6 @@
 	"flow-history-week": "ಹಿಂದಿನ ವಾರ",
 	"flow-link-history": "ಇತಿಹಾಸ",
 	"flow-moderation-confirm-delete-post": "ಅಳಿಸು",
-	"flow-moderation-confirm-delete-topic": "ಅಳಿಸು"
+	"flow-moderation-confirm-delete-topic": "ಅಳಿಸು",
+	"flow-undo-latest-revision": "ಈಗಿನ ಪರಿಷ್ಕರಣೆ"
 }
