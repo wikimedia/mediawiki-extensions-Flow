@@ -3,7 +3,8 @@
 		"authors": [
 			"Ananth subray",
 			"VASANTH S.N.",
-			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ"
+			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ",
+			"Srf123"
 		]
 	},
 	"flow-topic-moderated-reason-prefix": "ಕಾರಣ:",
@@ -39,5 +40,6 @@
 	"flow-history-week": "ಹಿಂದಿನ ವಾರ",
 	"flow-link-history": "ಇತಿಹಾಸ",
 	"flow-moderation-confirm-delete-post": "ಅಳಿಸು",
-	"flow-moderation-confirm-delete-topic": "ಅಳಿಸು"
+	"flow-moderation-confirm-delete-topic": "ಅಳಿಸು",
+	"flow-undo-latest-revision": "ಈಗಿನ ಪರಿಷ್ಕರಣೆ"
 }
