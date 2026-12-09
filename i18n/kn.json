@@ -3,7 +3,8 @@
 		"authors": [
 			"Ananth subray",
 			"VASANTH S.N.",
-			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ"
+			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ",
+			"Srf123"
 		]
 	},
 	"flow-topic-moderated-reason-prefix": "ಕಾರಣ:",
@@ -34,10 +35,12 @@
 	"flow-topic-action-history": "ಇತಿಹಾಸ",
 	"flow-topic-action-hide-topic": "ವಿಷಯ ಅಡಗಿಸಿ",
 	"flow-topic-action-delete-topic": "ವಿಷಯ ಅಳಿಸಿ",
-	"flow-topic-action-resummarize-topic": "ಸಂಪಾದನೆಯ ತಾತ್ಪರ್ಯ",
+	"flow-topic-action-resummarize-topic": "ವಿಷಯದ ಸಾರಾಂಶವನ್ನು ಸಂಪಾದಿಸಿ",
+	"flow-error-can-not-edit-logged-in": "ನೀವು ಪ್ರಸ್ತುತ ಭಾಗವಹಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ, ಏಕೆಂದರೆ ಬೇಕಾಗಿರುವ ಹಕ್ಕುಗಳನ್ನು ನೀವು ಹೊಂದಿಲ್ಲ.",
 	"flow-history-day": "ಇಂದು",
 	"flow-history-week": "ಹಿಂದಿನ ವಾರ",
 	"flow-link-history": "ಇತಿಹಾಸ",
 	"flow-moderation-confirm-delete-post": "ಅಳಿಸು",
-	"flow-moderation-confirm-delete-topic": "ಅಳಿಸು"
+	"flow-moderation-confirm-delete-topic": "ಅಳಿಸು",
+	"flow-undo-latest-revision": "ಈಗಿನ ಪರಿಷ್ಕರಣೆ"
 }
