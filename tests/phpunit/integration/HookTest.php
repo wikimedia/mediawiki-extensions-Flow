@@ -11,7 +11,7 @@ use Flow\Model\PostRevision;
 use Flow\Model\TopicListEntry;
 use Flow\Model\Workflow;
 use Flow\OccupationController;
-use MediaWiki\CheckUser\Hook\HookRunner;
+use MediaWiki\Extension\CheckUser\Hook\HookRunner;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\RecentChanges\RecentChange;
 use MediaWiki\Title\Title;
