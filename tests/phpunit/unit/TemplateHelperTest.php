@@ -51,4 +51,25 @@ class TemplateHelperTest extends MediaWikiUnitTestCase {
 		$this->assertEquals( 'Works', $renderer2( [ 'foo' => 1, 'bar' => 1 ] ) );
 		$this->assertSame( '', $renderer2( [ 'foo' => 2, 'bar' => 3 ] ) );*/
 	}
+
+	public static function provideModerationAction(): array {
+		$actions = [
+			'hide' => [ 'url' => '/wiki/Special:Flow?action=hide' ],
+		];
+		return [
+			'Matching moderation state' => [ $actions, 'hide', '/wiki/Special:Flow?action=hide' ],
+			'Unknown moderation state' => [ $actions, 'delete', '' ],
+			'Null moderation state' => [ $actions, null, '' ],
+		];
+	}
+
+	/**
+	 * @dataProvider provideModerationAction
+	 */
+	public function testModerationAction( array $actions, ?string $moderationState, string $expected ) {
+		$this->assertSame(
+			$expected,
+			TemplateHelper::moderationAction( $actions, $moderationState )
+		);
+	}
 }

@@ -610,12 +610,14 @@ class TemplateHelper {
 
 	/**
 	 * @param array $actions
-	 * @param string $moderationState
+	 * @param string|null $moderationState
 	 *
 	 * @return string
 	 */
 	public static function moderationAction( $actions, $moderationState ) {
-		return isset( $actions[$moderationState] ) ? $actions[$moderationState]['url'] : '';
+		return $moderationState !== null && isset( $actions[$moderationState] )
+			? $actions[$moderationState]['url']
+			: '';
 	}
 
 	/**
