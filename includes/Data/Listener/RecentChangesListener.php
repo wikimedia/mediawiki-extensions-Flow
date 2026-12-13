@@ -9,6 +9,7 @@ use Flow\Formatter\IRCLineUrlFormatter;
 use Flow\Model\AbstractRevision;
 use Flow\Model\Workflow;
 use Flow\Repository\UserNameBatch;
+use MediaWiki\Logging\LogEntryBase;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\RecentChanges\RecentChange;
 use MediaWiki\Title\Title;
@@ -102,7 +103,7 @@ class RecentChangesListener extends AbstractListener {
 			'rc_last_oldid' => 0,
 			'rc_logid' => 0,
 			'rc_log_type' => null,
-			'rc_params' => serialize( [
+			'rc_params' => LogEntryBase::makeParamBlob( [
 				'flow-workflow-change' => [
 					'action' => $action,
 					'revision_type' => get_class( $revision ),

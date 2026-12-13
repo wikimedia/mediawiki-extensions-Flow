@@ -160,7 +160,7 @@ class FlowUpdateRecentChanges extends LoggedUpdateMaintenance {
 			// update log entry
 			$dbw->newUpdateQueryBuilder()
 				->update( 'recentchanges' )
-				->set( [ 'rc_params' => serialize( $params ) ] )
+				->set( [ 'rc_params' => LogEntryBase::makeParamBlob( $params ) ] )
 				->where( [ 'rc_id' => $row->rc_id ] )
 				->caller( __METHOD__ )
 				->execute();

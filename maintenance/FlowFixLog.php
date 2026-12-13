@@ -44,7 +44,7 @@ class FlowFixLog extends LoggedUpdateMaintenance {
 
 	protected function doDBUpdates() {
 		$iterator = new BatchRowIterator( $this->getReplicaDB(), 'logging', 'log_id', $this->getBatchSize() );
-		$iterator->setFetchColumns( [ 'log_id', 'log_params' ] );
+		$iterator->setFetchColumns( [ 'log_id', 'log_type', 'log_action', 'log_params' ] );
 		$iterator->addConditions( [
 			'log_type' => [ 'delete', 'suppress' ],
 			'log_action' => [
@@ -143,7 +143,7 @@ class LogRowUpdateGenerator implements RowUpdateGenerator {
 
 		// re-serialize params (UUID used to serialize more verbose; might
 		// as well shrink that down now that we're updating anyway...)
-		$updates['log_params'] = serialize( $params );
+		$updates['log_params'] = LogEntryBase::makeParamBlob( $params );
 
 		return $updates;
 	}
