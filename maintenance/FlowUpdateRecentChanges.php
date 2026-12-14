@@ -35,6 +35,7 @@ class FlowUpdateRecentChanges extends LoggedUpdateMaintenance {
 		$this->requireExtension( 'Flow' );
 	}
 
+	/** @inheritDoc */
 	protected function doDBUpdates() {
 		$dbw = $this->getPrimaryDB();
 

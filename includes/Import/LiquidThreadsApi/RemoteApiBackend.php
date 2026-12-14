@@ -25,10 +25,12 @@ class RemoteApiBackend extends ApiBackend {
 		$this->cacheDir = $cacheDir;
 	}
 
+	/** @inheritDoc */
 	public function getKey() {
 		return $this->apiUrl;
 	}
 
+	/** @inheritDoc */
 	public function apiCall( array $params, $retry = 1 ) {
 		$params['format'] = 'json';
 		$params['formatversion'] = 2;

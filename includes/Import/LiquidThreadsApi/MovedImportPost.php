@@ -3,6 +3,7 @@
 namespace Flow\Import\LiquidThreadsApi;
 
 class MovedImportPost extends ImportPost {
+	/** @inheritDoc */
 	public function getRevisions() {
 		$scriptUser = $this->importSource->getScriptUser();
 		$factory = static function ( $data, $parent ) use ( $scriptUser ) {

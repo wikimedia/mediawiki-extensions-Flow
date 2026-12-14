@@ -7,6 +7,7 @@ use MediaWiki\Context\IContextSource;
 use MediaWiki\Feed\FeedItem;
 
 class FeedItemFormatter extends AbstractFormatter {
+	/** @inheritDoc */
 	protected function getHistoryType() {
 		return 'feeditem';
 	}

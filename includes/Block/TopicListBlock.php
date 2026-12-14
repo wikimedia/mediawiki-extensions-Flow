@@ -342,6 +342,10 @@ class TopicListBlock extends AbstractBlock {
 		return 'topiclist';
 	}
 
+	/**
+	 * @param array $options
+	 * @return int
+	 */
 	protected function getLimit( array $options ) {
 		global $wgFlowDefaultLimit, $wgFlowMaxLimit;
 		$limit = $wgFlowDefaultLimit;
@@ -354,6 +358,10 @@ class TopicListBlock extends AbstractBlock {
 		return $limit;
 	}
 
+	/**
+	 * @param array $requestOptions
+	 * @return array
+	 */
 	protected function getFindOptions( array $requestOptions ) {
 		$findOptions = [];
 		$services = MediaWikiServices::getInstance();

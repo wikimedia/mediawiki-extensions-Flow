@@ -65,6 +65,7 @@ class CachedThreadData extends CachedApiData {
 		return $data;
 	}
 
+	/** @inheritDoc */
 	protected function retrieve( array $ids ) {
 		return $this->backend->retrieveThreadData(
 			[

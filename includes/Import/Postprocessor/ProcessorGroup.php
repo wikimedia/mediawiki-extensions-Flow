@@ -37,6 +37,11 @@ class ProcessorGroup implements Postprocessor {
 		$this->call( __FUNCTION__, func_get_args() );
 	}
 
+	/**
+	 * @param string $name
+	 * @param array $args
+	 * @return void
+	 */
 	protected function call( $name, $args ) {
 		foreach ( $this->processors as $proc ) {
 			$proc->$name( ...$args );

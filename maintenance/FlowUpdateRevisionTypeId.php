@@ -28,6 +28,7 @@ class FlowUpdateRevisionTypeId extends LoggedUpdateMaintenance {
 		$this->setBatchSize( 300 );
 	}
 
+	/** @inheritDoc */
 	protected function doDBUpdates() {
 		$revId = '';
 		$batchSize = $this->getBatchSize();

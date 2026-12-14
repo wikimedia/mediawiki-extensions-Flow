@@ -38,10 +38,12 @@ class FlowAddMissingModerationLogs extends LoggedUpdateMaintenance {
 		$this->requireExtension( 'Flow' );
 	}
 
+	/** @inheritDoc */
 	protected function getUpdateKey() {
 		return 'FlowAddMissingModerationLogs';
 	}
 
+	/** @inheritDoc */
 	protected function doDBUpdates() {
 		$container = Container::getContainer();
 

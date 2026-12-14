@@ -55,6 +55,10 @@ class FlowReserializeRevisionContent extends Maintenance {
 		$this->requireExtension( 'Flow' );
 	}
 
+	/**
+	 * @param string $html
+	 * @return string
+	 */
 	protected function getBodyContent( $html ) {
 		$dom = ContentFixer::createDOM( $html );
 		$body = $dom->getElementsByTagName( 'body' )->item( 0 );

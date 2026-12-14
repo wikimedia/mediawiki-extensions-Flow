@@ -26,14 +26,17 @@ class PostRevisionStorage extends RevisionStorage {
 		$this->treeRepo = $treeRepo;
 	}
 
+	/** @inheritDoc */
 	protected function joinTable() {
 		return 'flow_tree_revision';
 	}
 
+	/** @inheritDoc */
 	protected function joinField() {
 		return 'tree_rev_id';
 	}
 
+	/** @inheritDoc */
 	protected function getRevType() {
 		return 'post';
 	}

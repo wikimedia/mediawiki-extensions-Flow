@@ -34,10 +34,12 @@ class FlowFixLinks extends LoggedUpdateMaintenance {
 		$this->requireExtension( 'Flow' );
 	}
 
+	/** @inheritDoc */
 	protected function getUpdateKey() {
 		return 'FlowFixLinks:v2';
 	}
 
+	/** @inheritDoc */
 	protected function doDBUpdates() {
 		// disable Echo notifications for this script
 		global $wgEchoNotifications;

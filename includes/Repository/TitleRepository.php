@@ -9,6 +9,10 @@ use MediaWiki\Title\Title;
  * replacing them in unit tests.
  */
 class TitleRepository {
+	/**
+	 * @param Title $title
+	 * @return bool
+	 */
 	public function exists( Title $title ) {
 		return $title->exists();
 	}

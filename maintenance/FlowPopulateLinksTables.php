@@ -3,6 +3,7 @@
 namespace Flow\Maintenance;
 
 use Flow\Container;
+use Flow\Data\Listener\ReferenceRecorder;
 use Flow\DbFactory;
 use Flow\Model\UUID;
 use MediaWiki\Maintenance\LoggedUpdateMaintenance;
@@ -42,6 +43,10 @@ class FlowPopulateLinksTables extends LoggedUpdateMaintenance {
 		return true;
 	}
 
+	/**
+	 * @param ReferenceRecorder $recorder
+	 * @return void
+	 */
 	protected function processHeaders( $recorder ) {
 		$storage = Container::get( 'storage.header' );
 		$batchSize = $this->getBatchSize();
@@ -83,6 +88,10 @@ class FlowPopulateLinksTables extends LoggedUpdateMaintenance {
 		}
 	}
 
+	/**
+	 * @param ReferenceRecorder $recorder
+	 * @return void
+	 */
 	protected function processPosts( $recorder ) {
 		$storage = Container::get( 'storage.post' );
 		$batchSize = $this->getBatchSize();

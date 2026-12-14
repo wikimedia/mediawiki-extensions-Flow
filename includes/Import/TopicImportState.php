@@ -44,6 +44,9 @@ class TopicImportState {
 		$this->recordUpdateTime( $topicWorkflow->getId() );
 	}
 
+	/**
+	 * @return array
+	 */
 	public function getMetadata() {
 		return [
 			'workflow' => $this->topicWorkflow,

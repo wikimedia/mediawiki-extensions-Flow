@@ -80,6 +80,7 @@ class FlowCreateTemplates extends LoggedUpdateMaintenance {
 		$this->requireExtension( 'Flow' );
 	}
 
+	/** @inheritDoc */
 	protected function getUpdateKey() {
 		$templates = $this->getTemplates();
 		$keys = array_keys( $templates );
@@ -90,6 +91,7 @@ class FlowCreateTemplates extends LoggedUpdateMaintenance {
 		return 'FlowCreateTemplates:' . md5( implode( ',', $keys ) );
 	}
 
+	/** @inheritDoc */
 	protected function doDBUpdates() {
 		$status = Status::newGood();
 

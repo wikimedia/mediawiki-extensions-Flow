@@ -28,6 +28,9 @@ class RevisionIterator implements Iterator {
 		$this->factory = $factory;
 	}
 
+	/**
+	 * @return int
+	 */
 	protected function getRevisionCount() {
 		if ( isset( $this->pageData['revisions'] ) ) {
 			return count( $this->pageData['revisions'] );

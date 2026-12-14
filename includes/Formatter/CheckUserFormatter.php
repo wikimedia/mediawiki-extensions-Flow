@@ -5,6 +5,7 @@ namespace Flow\Formatter;
 use MediaWiki\Context\IContextSource;
 
 class CheckUserFormatter extends AbstractFormatter {
+	/** @inheritDoc */
 	protected function getHistoryType() {
 		return 'checkuser';
 	}

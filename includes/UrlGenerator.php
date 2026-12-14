@@ -874,6 +874,10 @@ class UrlGenerator {
 		);
 	}
 
+	/**
+	 * @param UUID $postId
+	 * @return Anchor
+	 */
 	public function thankAction( UUID $postId ) {
 		$sender = RequestContext::getMain()->getUser()->getName();
 		$postCollection = PostCollection::newFromId( $postId );
