@@ -57,7 +57,6 @@ class TreeRepositoryTest extends FlowTestCase {
 			->willReturn( $dbResult );
 		$db->method( 'addQuotes' )
 			->willReturn( '' );
-		$db->method( 'getSessionLagStatus' )->willReturn( [ 'lag' => 0, 'since' => 0 ] );
 		$db->method( 'newInsertQueryBuilder' )->willReturnCallback( static function () use ( $db ) {
 			return new InsertQueryBuilder( $db );
 		} );
