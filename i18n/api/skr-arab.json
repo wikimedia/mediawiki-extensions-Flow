@@ -1,0 +1,14 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"apihelp-flow+view-post-history-summary": "ہک پوسٹ دی نظر ثانی دی تاریخ ݙیکھو۔",
+	"apihelp-flow+view-post-history-param-postId": "اوندے پوسٹ دی شناخت جیہڑے دی نظر ثانی دی تاریخ ݙیکھݨی ہے۔",
+	"apihelp-flow+view-post-history-param-format": "مواد واپس کرݨ دا فارمیٹ۔",
+	"apihelp-flow+view-post-history-example-1": "[[Topic:S2tycnas4hcucw8w]] وچ ہک پوسٹ دیاں نظر ثانیاں وکی عبارت دے طور تے گھنو",
+	"apihelp-flow+view-topic-history-summary": "ہک موضوع دی نظر ثانی دی تاریخ ݙیکھو۔",
+	"apihelp-flow+view-topic-history-param-format": "مواد واپس کرݨ دا فارمیٹ۔",
+	"apihelp-flow+view-topic-history-example-1": "[[Topic:S2tycnas4hcucw8w]] تے پوسٹاں دیاں نظر ثانیاں وکی عبارت دے طور تے ݙیکھو"
+}
