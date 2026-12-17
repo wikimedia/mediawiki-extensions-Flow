@@ -1,7 +1,8 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"flow-desc": "بحث دا نظام",
@@ -74,6 +75,8 @@
 	"flow-edit-header-submit": "تفصیل محفوظ کرو",
 	"flow-edit-title-submit": "عنوان تبدیل کرو",
 	"flow-edit-post-submit": "تبدیلیاں روانہ کرو",
+	"flow-rev-message-edit-post-recentchanges-summary": "ہک پوسٹ {{GENDER:$2|ترمیم کیتی}}",
+	"flow-rev-message-new-post-recentchanges-summary": "نواں موضوع {{GENDER:$2|بݨایا}}",
 	"flow-rev-message-restore-topic-reason": "ولدا کھل ڳیا",
 	"flow-rc-topic-of-board": "$1 $2 تے",
 	"flow-board-history": "\"$1\" تاریخچہ",
@@ -82,12 +85,15 @@
 	"flow-history-last4": "آخری 4 گھنٹے",
 	"flow-history-day": "اڄ",
 	"flow-history-week": "پچھلا ہفتہ",
+	"flow-history-pages-topic": "[$1 \"$2\" بورڈ] تے ظاہر تھیندے",
+	"flow-history-pages-post": "[$1 $2] تے ظاہر تھیندے",
 	"flow-comment-deleted": "مٹائی ہوئی رائے",
 	"flow-comment-hidden": "لکے ہوئے تبصرے",
 	"flow-notification-link-text-view-post": "پوسٹ ݙیکھو",
 	"flow-notification-link-text-view-topic": "موضوع ݙیکھو",
 	"flow-notification-link-text-view-topics": "موضوع ݙیکھو",
 	"flow-notification-reply-email-subject": "$2 $3 اتے",
+	"echo-category-title-flow-discussion": "منظم بحث",
 	"flow-link-post": "پوسٹ",
 	"flow-link-topic": "موضوع",
 	"flow-link-history": "تاریخچہ",
