@@ -736,7 +736,6 @@
 		"PageMoveCompleting": "main",
 		"TitleSquidURLs": "main",
 		"WatchlistEditorBuildRemoveLine": "main",
-		"WatchlistEditorBeforeFormRender": "main",
 		"CategoryViewer::doCategoryQuery": "main",
 		"CategoryViewerGenerateLink": "main",
 		"ArticleConfirmDelete": "main",

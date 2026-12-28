@@ -89,7 +89,6 @@ use MediaWiki\Specials\Hook\ContribsPager__reallyDoQueryHook;
 use MediaWiki\Specials\Hook\ContributionsLineEndingHook;
 use MediaWiki\Specials\Hook\DeletedContribsPager__reallyDoQueryHook;
 use MediaWiki\Specials\Hook\DeletedContributionsLineEndingHook;
-use MediaWiki\Specials\Hook\WatchlistEditorBeforeFormRenderHook;
 use MediaWiki\Specials\Hook\WatchlistEditorBuildRemoveLineHook;
 use MediaWiki\Specials\Pager\ContribsPager;
 use MediaWiki\Specials\Pager\DeletedContribsPager;
@@ -140,7 +139,6 @@ class Hooks implements
 	PageMoveCompletingHook,
 	TitleSquidURLsHook,
 	WatchlistEditorBuildRemoveLineHook,
-	WatchlistEditorBeforeFormRenderHook,
 	CategoryViewer__doCategoryQueryHook,
 	CategoryViewerGenerateLinkHook,
 	ArticleConfirmDeleteHook,
@@ -1272,45 +1270,6 @@ class Hooks implements
 
 		$content = $revision->getContent( 'topic-title-plaintext' );
 		$link = $this->linkRenderer->makeLink( $title, $content );
-	}
-
-	/**
-	 * @param array &$watchlistInfo Watchlisted pages
-	 */
-	public function onWatchlistEditorBeforeFormRender( &$watchlistInfo ) {
-		if ( !isset( $watchlistInfo[NS_TOPIC] ) ) {
-			// No topics watchlisted
-			return;
-		}
-
-		$ids = array_keys( $watchlistInfo[NS_TOPIC] );
-
-		// build array of queries to be executed all at once
-		$queries = [];
-		foreach ( $ids as $id ) {
-			try {
-				$uuid = WorkflowLoaderFactory::uuidFromTitlePair( NS_TOPIC, $id );
-				$queries[] = [ 'rev_type_id' => $uuid ];
-			} catch ( Exception ) {
-				// invalid id
-				unset( $watchlistInfo[NS_TOPIC][$id] );
-			}
-		}
-
-		/** @var Data\ManagerGroup $storage */
-		$storage = Container::get( 'storage' );
-
-		/*
-		 * Now, finally find all requested topics - this will be stored in
-		 * local cache so subsequent calls (in onWatchlistEditorBuildRemoveLine)
-		 * will just find these in memory, instead of doing a bunch of network
-		 * requests.
-		 */
-		$storage->findMulti(
-			'PostRevision',
-			$queries,
-			[ 'sort' => 'rev_id', 'order' => 'DESC', 'limit' => 1 ]
-		);
 	}
 
 	/**
