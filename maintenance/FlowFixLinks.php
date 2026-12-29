@@ -6,7 +6,7 @@ use Flow\Container;
 use Flow\Data\ObjectManager;
 use Flow\LinksTableUpdater;
 use Flow\Model\Workflow;
-use MediaWiki\Deferred\LinksUpdate\LinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Maintenance\LoggedUpdateMaintenance;
 use MediaWiki\Utils\BatchRowIterator;
 use MediaWiki\WikiMap\WikiMap;
@@ -70,7 +70,7 @@ class FlowFixLinks extends LoggedUpdateMaintenance {
 
 	protected function rebuildCoreTables() {
 		$dbProvider = $this->getServiceContainer()->getConnectionProvider();
-		$dbw = $dbProvider->getPrimaryDatabase( LinksTable::VIRTUAL_DOMAIN );
+		$dbw = $dbProvider->getPrimaryDatabase( VirtualDomains::LINKS );
 		$dbr = Container::get( 'db.factory' )->getDB( DB_REPLICA );
 		/** @var LinksTableUpdater $linksTableUpdater */
 		$linksTableUpdater = Container::get( 'reference.updater.links-tables' );

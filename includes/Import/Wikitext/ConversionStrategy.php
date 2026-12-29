@@ -8,7 +8,7 @@ use Flow\Import\ArchiveNameHelper;
 use Flow\Import\IConversionStrategy;
 use Flow\Import\SourceStore\SourceStoreInterface;
 use MediaWiki\Content\WikitextContent;
-use MediaWiki\Deferred\LinksUpdate\TemplateLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Parser\Parser;
 use MediaWiki\Registration\ExtensionRegistry;
@@ -210,7 +210,7 @@ class ConversionStrategy implements IConversionStrategy {
 		}
 
 		$dbr = MediaWikiServices::getInstance()->getConnectionProvider()->getReplicaDatabase(
-			TemplateLinksTable::VIRTUAL_DOMAIN
+			VirtualDomains::LINKS
 		);
 		$batch = MediaWikiServices::getInstance()->getLinkBatchFactory()->newLinkBatch( $this->noConvertTemplates );
 		return (bool)$dbr->newSelectQueryBuilder()
