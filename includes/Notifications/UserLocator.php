@@ -72,7 +72,7 @@ class UserLocator extends \MediaWiki\Extension\Notifications\UserLocator {
 	 */
 	public static function locateMentionedUsers( Event $event ) {
 		$userIds = $event->getExtraParam( 'mentioned-users', [] );
-		return array_map( [ 'User', 'newFromId' ], $userIds );
+		return array_map( [ User::class, 'newFromId' ], $userIds );
 	}
 
 	/**
